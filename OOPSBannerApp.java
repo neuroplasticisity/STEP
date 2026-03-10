@@ -1,58 +1,59 @@
-public class OOPSBannerApp {
-
+import java.util.*;
+class UC6 {
     public static void main(String[] args) {
-
-        // Letter O
-        String[] O = {
-                "   ***    ",
-                " **   **  ",
-                "**     ** ",
-                "**     ** ",
-                "**     ** ",
-                "**     ** ",
-                "**     ** ",
-                " **   **  ",
-                "   ***    "
-        };
-
-        // Letter P
-        String[] P = {
-                "******    ",
-                "**    **  ",
-                "**     ** ",
-                "**    **  ",
-                "******    ",
-                "**        ",
-                "**        ",
-                "**        ",
-                "**        "
-        };
-
-        // Letter S
-        String[] S = {
-                " *****     ",
-                "**     **  ",
-                "**          ",
-                " **          ",
-                "   ***        ",
-                "      **      ",
-                "       **     ",
-                "**     **     ",
-                " *****        "
-        };
-
-        // Word OOPS stored as 2D array
-        String[][] letters = { O, O, P, S };
-
-        // Loop row by row
-        for (int row = 0; row < 9; row++) {
-
-            for (int col = 0; col < letters.length; col++) {
-                System.out.print(letters[col][row] + "   ");
-            }
-
-            System.out.println(); // Move to next line
+        Scanner sc = new Scanner(System.in);
+        UC6 ob=new UC6();
+        String s1[] = ob.getOPattern();
+        String s2[] = ob.getOPattern();
+        String s3[] = ob.getPPattern();
+        String s4[] = ob.getSPattern();
+        for(int i=0;i<9;i++){
+            System.out.print(s1[i]+" "+s2[i]+" "+s3[i]+" "+s4[i]);
+            System.out.println();
         }
     }
+    
+    public String[] getOPattern()
+    {
+
+        String lines[] ={("   ***   "),
+                         (" **   ** "),
+                         ("**     **"),
+                         ("**     **"),
+                         ("**     **"),
+                         ("**     **"),
+                         ("**     **"),
+                         (" **   ** "),
+                         ("   ***   "),
+        }; 
+        return lines;
+    }
+
+    public String[] getPPattern()
+    {
+        String lines[]={("  ******  "),
+                        (" **    ** "),
+                        (" **     **"),
+                        (" **    ** "),
+                        (" ******   "),
+                        (" **       "),
+                        (" **       "),
+                        (" **       " ),
+                        (" **       ")};
+        return lines;
+    }
+
+    public String[] getSPattern(){
+        String lines[]={("    *****"),
+                        ("  **"),
+                        (" **"),
+                        ("  **"),
+                        ("    ***"),
+                        ("       **"),
+                        ("         **"),
+                        ("        **"),
+                        ("   *****")};
+        return lines;
+    }
+
 }
-//UC5
