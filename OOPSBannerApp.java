@@ -1,25 +1,31 @@
-class UC7 {
+import java.util.HashMap;
+import java.util.Map;
 
-    private char character;
-    private String[] pattern;
+public class UC8 {
 
-    // Constructor
-    public CharacterPattern(char character, String[] pattern) {
-        this.character = character;
-        this.pattern = pattern;
+    // Rendering function
+    public static void renderWord(String word, Map<Character, String[]> patternMap) {
+
+        for (int row = 0; row < 7; row++) {
+
+            for (char ch : word.toCharArray()) {
+
+                String[] pattern = patternMap.get(ch);
+
+                if (pattern != null) {
+                    System.out.print(pattern[row] + "   ");
+                }
+            }
+
+            System.out.println();
+        }
     }
-
-    // Getter
-    public String[] getPattern() {
-        return pattern;
-    }
-}
-
-public class UC7 {
 
     public static void main(String[] args) {
 
-        CharacterPattern O = new CharacterPattern('O', new String[]{
+        Map<Character, String[]> patternMap = new HashMap<>();
+
+        patternMap.put('O', new String[]{
             "  ***  ",
             " **  ** ",
             "**    **",
@@ -29,7 +35,7 @@ public class UC7 {
             "  ***  "
         });
 
-        CharacterPattern P = new CharacterPattern('P', new String[]{
+        patternMap.put('P', new String[]{
             " ****  ",
             "**   **",
             "**   **",
@@ -39,7 +45,7 @@ public class UC7 {
             "**     "
         });
 
-        CharacterPattern S = new CharacterPattern('S', new String[]{
+        patternMap.put('S', new String[]{
             " **** ",
             "**    ",
             "**    ",
@@ -49,18 +55,7 @@ public class UC7 {
             " **** "
         });
 
-        String[] banner = new String[7];
-
-        String[] Opat = O.getPattern();
-        String[] Ppat = P.getPattern();
-        String[] Spat = S.getPattern();
-
-        for (int i = 0; i < 7; i++) {
-            banner[i] = String.join("   ", Opat[i], Opat[i], Ppat[i], Spat[i]);
-        }
-
-        for (String line : banner) {
-            System.out.println(line);
-        }
+        // Render any word
+        renderWord("OOPS", patternMap);
     }
 }
